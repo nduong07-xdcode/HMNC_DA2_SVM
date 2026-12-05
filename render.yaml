@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: da2-svm-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: FRONTEND_URL
+        sync: false
+      - key: CENTRAL_AUTH_ISSUER
+        sync: false
+      - key: DA2_CLIENT_ID
+        sync: false
+      - key: PORTAL_URL
+        sync: false
+      - key: CENTRAL_PUBLISHABLE_KEY
+        sync: false
+
+  - type: web
+    name: da2-svm-studio
+    runtime: static
+    rootDir: frontend
+    buildCommand: node build.mjs
+    staticPublishPath: ./dist
+    envVars:
+      - key: API_BASE_URL
+        sync: false

@@ -1,0 +1,107 @@
+:root {
+  color-scheme: light;
+  --bg-color: #faf7f5;
+  --text-color: #4a403b;
+  --panel-bg: #fff;
+  --border-color: #eadcd6;
+  --primary-color: #d9777f;
+  --primary-ink: #8c3c45;
+  --input-bg: #fdfbfb;
+  --muted-color: #6e5b54;
+  --highlight: #fae8e7;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-color: #1a1615;
+  --text-color: #f0e6e4;
+  --panel-bg: #262120;
+  --border-color: #55433f;
+  --primary-color: #e08b93;
+  --primary-ink: #ffadb3;
+  --input-bg: #1f1b1a;
+  --muted-color: #c5b2ad;
+  --highlight: #412d2d;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg-color); color: var(--text-color); font: 1rem/1.55 Inter, system-ui, sans-serif; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: 3px; }
+.app-container { display: flex; min-height: 100dvh; }
+.main-content { flex: 1; min-width: 0; padding: 30px clamp(16px, 4vw, 40px); }
+.header-brand-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 25px; }
+.home-brand-logo, .sidebar-brand { display: flex; align-items: center; gap: 12px; }
+.home-brand-logo h1 { font-size: clamp(1.15rem, 3vw, 1.6rem); line-height: 1.2; }
+.home-brand-logo p { font-size: .875rem; color: var(--muted-color); }
+.brand-icon { display: grid; place-items: center; flex: 0 0 auto; min-width: 44px; min-height: 42px; border-radius: 12px; background: var(--highlight); color: var(--primary-ink); font-size: .8rem; font-weight: 800; }
+.sidebar { display: flex; flex-direction: column; width: 300px; flex-shrink: 0; position: sticky; top: 0; height: 100dvh; overflow: auto; padding: 20px; background: var(--panel-bg); border-left: 1px solid var(--border-color); }
+.sidebar-brand { margin-bottom: 25px; }
+.sidebar-menu { display: grid; gap: 8px; }
+.menu-item { text-align: left; padding: 12px 15px; border: none; border-radius: 8px; background: transparent; color: var(--muted-color); font-weight: 650; }
+.menu-item:hover, .menu-item.active { background: var(--highlight); color: var(--primary-ink); }
+.menu-item.active { box-shadow: inset 3px 0 0 var(--primary-color); }
+.bottom-settings { margin-top: auto; padding-top: 1.5rem; }
+.bottom-settings > button { width: 100%; }
+.setting-row, .heading-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.setting-row { margin-top: .75rem; }
+.tab-content { max-width: 900px; margin: auto; }
+.card { padding: clamp(16px, 3vw, 30px); border: 1px solid var(--border-color); border-radius: 16px; background: var(--panel-bg); box-shadow: 0 4px 12px #3018110a; }
+h2 { font-size: 1.25rem; margin-bottom: .8rem; }
+h3 { font-size: 1rem; }
+.muted, .note { color: var(--muted-color); }
+.note { margin-block: .9rem; }
+.error { color: var(--primary-ink); font-weight: 700; }
+.summary-grid, .label-grid, .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.1rem 0; }
+.summary-grid.metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.summary-grid > div, .label-card, .result { border: 1px solid var(--border-color); border-radius: 10px; background: var(--input-bg); padding: .85rem; }
+.summary-grid dt { color: var(--muted-color); font-size: .875rem; }
+.summary-grid dd { color: var(--primary-ink); font-size: 1.4rem; font-weight: 750; }
+.form-actions, .sub-nav { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: .9rem; }
+.btn-primary, .btn-secondary, .sub-tab-btn { border: 1px solid var(--border-color); border-radius: 8px; padding: .52rem .85rem; font-weight: 650; }
+.btn-primary { background: var(--primary-color); border-color: transparent; color: #281718; }
+.btn-secondary, .sub-tab-btn { background: var(--input-bg); color: var(--text-color); }
+.sub-tab-btn.active { background: var(--highlight); color: var(--primary-ink); border-color: var(--primary-color); }
+fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+details { margin-block: .65rem; padding: .7rem; border: 1px solid var(--border-color); border-radius: 8px; }
+summary { cursor: pointer; font-weight: 650; }
+.form-grid { margin-top: .75rem; }
+.form-group { font-size: .875rem; font-weight: 650; overflow-wrap: anywhere; }
+input { display: block; width: 100%; margin-top: .25rem; padding: .5rem; color: var(--text-color); background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 7px; }
+.result { margin-top: 1rem; }
+.result h3 { margin-block: .25rem; font-size: 1.3rem; color: var(--primary-ink); }
+.bar-row { display: grid; grid-template-columns: 6rem minmax(30px, 1fr) 3rem; gap: .55rem; align-items: center; margin: 1rem 0; }
+.bar-track { height: .9rem; background: var(--highlight); border-radius: 6px; overflow: hidden; }
+.bar-track i { display: block; height: 100%; background: var(--primary-color); }
+.table-wrap { overflow: auto; }
+table { width: 100%; border-collapse: collapse; text-align: center; }
+caption { text-align: left; font-weight: 700; padding-bottom: .6rem; }
+th, td { padding: .7rem; border: 1px solid var(--border-color); }
+td.correct { background: var(--highlight); font-weight: 700; }
+.history-list { display: grid; gap: .5rem; padding-left: 1.25rem; }
+@media (max-width: 760px) {
+  .app-container { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; order: -1; border-left: 0; border-bottom: 1px solid var(--border-color); }
+  .sidebar-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sidebar-brand { margin-bottom: .6rem; }
+  .bottom-settings { padding-top: .7rem; }
+  .summary-grid.metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .summary-grid { gap: .35rem; }
+  .summary-grid > div { padding: .5rem; }
+}
+
+#historyLogin {
+  display: grid;
+  gap: .75rem;
+  margin-block: .75rem;
+}
+
+#historyLogin button {
+  justify-self: start;
+}
