@@ -5,19 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Breast Cancer SVM Studio</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/oidc-client-ts@3.3.0/dist/browser/oidc-client-ts.min.js" defer></script>
   <script src="config.js" defer></script>
-  <script src="auth.js" defer></script>
   <script src="history.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <section class="card" id="authPanel">
-    <p role="status" id="authMessage">Đang kết nối cổng đăng nhập…</p>
-    <button id="retryLogin" class="btn-primary" hidden>Thử lại</button>
-  </section>
-  <div class="app-container" hidden>
+  <div class="app-container">
     <main class="main-content" id="mainContent">
       <header class="header-brand-bar">
         <div class="home-brand-logo">
@@ -112,7 +105,7 @@
       <section class="tab-content" id="tab-history" aria-labelledby="historyTitle" hidden>
         <article class="card">
           <div class="heading-row"><h2 id="historyTitle">Lịch sử sử dụng</h2><button class="btn-secondary" id="clearHistory" type="button" disabled>Xóa lịch sử</button></div>
-          <p class="muted" id="historyScope">Hiển thị tối đa 100 lượt gần nhất của tài khoản.</p>
+          <p class="muted">Lưu tối đa 100 lượt dự đoán gần nhất trên trình duyệt này.</p>
           <p class="note" id="historyStatus" role="status" hidden></p>
           <p class="note" id="historyEmpty">Chưa có lượt dự đoán.</p>
           <ol class="history-list" id="historyContainer"></ol>
@@ -129,7 +122,6 @@
         <button class="menu-item" type="button" data-open="tab-history">4. Lịch sử sử dụng</button>
       </nav>
       <div class="bottom-settings">
-        <button class="btn-secondary" type="button" id="logout">Đăng xuất</button>
         <button class="btn-secondary" type="button" id="resetPage">Đặt lại trang web</button>
         <div class="setting-row"><span>Giao diện tối</span><button class="btn-secondary" type="button" id="toggleTheme" aria-pressed="false">Đổi</button></div>
       </div>

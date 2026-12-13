@@ -12,14 +12,6 @@ services:
         value: 3.12.12
       - key: FRONTEND_URL
         sync: false
-      - key: CENTRAL_AUTH_ISSUER
-        sync: false
-      - key: DA2_CLIENT_ID
-        sync: false
-      - key: PORTAL_URL
-        sync: false
-      - key: CENTRAL_PUBLISHABLE_KEY
-        sync: false
 
   - type: web
     name: da2-svm-studio

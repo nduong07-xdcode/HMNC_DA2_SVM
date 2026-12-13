@@ -95,13 +95,3 @@ td.correct { background: var(--highlight); font-weight: 700; }
   .summary-grid { gap: .35rem; }
   .summary-grid > div { padding: .5rem; }
 }
-
-#historyLogin {
-  display: grid;
-  gap: .75rem;
-  margin-block: .75rem;
-}
-
-#historyLogin button {
-  justify-self: start;
-}

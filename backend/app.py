@@ -1,4 +1,3 @@
-from fastapi.middleware.cors import CORSMiddleware
 import json
 import os
 from pathlib import Path
@@ -6,13 +5,9 @@ from typing import Annotated
 
 import joblib
 import pandas as pd
-from fastapi import Depends, FastAPI, HTTPException
-
-if __package__:
-    from .central_auth import login_config, require_account
-else:
-    from central_auth import login_config, require_account
+from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
@@ -24,7 +19,7 @@ app.add_middleware(
         "http://localhost:5501",
     ],
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type", "Authorization"],
+    allow_headers=["Content-Type"],
 )
 
 models_dir = Path(__file__).resolve().parent / "models"
@@ -62,18 +57,12 @@ def health():
     }
 
 
-@app.get("/auth/config")
-def auth_config():
-    key = os.getenv("CENTRAL_PUBLISHABLE_KEY", "").strip()
-    return {**login_config(), "historyKey": key if key.startswith("sb_publishable_") else ""}
-
-
-@app.get("/metadata", dependencies=[Depends(require_account)])
+@app.get("/metadata")
 def get_metadata():
     return metadata
 
 
-@app.post("/predict", dependencies=[Depends(require_account)])
+@app.post("/predict")
 def predict(payload: PredictionRequest):
     expected = set(feature_names)
     received = set(payload.features)

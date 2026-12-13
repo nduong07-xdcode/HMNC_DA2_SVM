@@ -152,7 +152,7 @@ function addField(name) {
 }
 
 async function start() {
-  const response = await apiFetch("/metadata");
+  const response = await fetch(API_BASE_URL + "/metadata");
   if (!response.ok) throw new Error();
   const { feature_names: names } = await response.json();
   for (const name of names) addField(name);
@@ -182,9 +182,8 @@ async function start() {
     statusMessage.hidden = false;
     statusMessage.textContent = "Đang gửi dữ liệu đến mô hình…";
 
-    let result;
     try {
-      const response = await apiFetch("/predict", {
+      const response = await fetch(API_BASE_URL + "/predict", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ features })
@@ -197,20 +196,17 @@ async function start() {
         return;
       }
 
-      result = await response.json();
+      const result = await response.json();
       resultName.textContent = result.predicted_label;
       classId.textContent = "Mã lớp " + result.predicted_class;
+      recordPrediction(result);
     } catch {
       showError("Không kết nối được API. Hãy kiểm tra kết nối backend.");
       return;
     } finally {
       statusMessage.hidden = true;
-      try {
-        if (result) await recordPrediction(result);
-      } finally {
-        controls.disabled = false;
-        submit.focus();
-      }
+      controls.disabled = false;
+      submit.focus();
     }
   });
 
@@ -218,16 +214,7 @@ async function start() {
   controls.disabled = false;
 }
 
-async function boot() {
-  if (!await signIn()) return;
-  await start();
-  document.querySelector("#authPanel").hidden = true;
-  document.querySelector(".app-container").hidden = false;
-  await initHistory();
-}
-
-boot().catch((error) => {
-  document.querySelector("#authPanel").hidden = false;
-  document.querySelector("#authMessage").textContent = error.message || "Không thể mở DA2.";
-  document.querySelector("#retryLogin").hidden = false;
+start().catch(() => {
+  statusMessage.hidden = true;
+  showError("Không tải được danh sách đặc trưng. Hãy kiểm tra kết nối API rồi tải lại trang.");
 });

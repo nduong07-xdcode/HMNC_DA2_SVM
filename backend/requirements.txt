@@ -3,4 +3,3 @@ uvicorn
 scikit-learn==1.9.1
 pandas
 joblib==1.6.0
-PyJWT[crypto]>=2.10,<3
