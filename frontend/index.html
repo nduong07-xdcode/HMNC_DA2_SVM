@@ -8,6 +8,7 @@
   <script src="config.js" defer></script>
   <script src="history.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="prediction.js" defer></script>
 </head>
 <body>
   <div class="snowfall" id="snowfall" aria-hidden="true"></div>
@@ -58,20 +59,33 @@
 
       <section class="tab-content" id="tab-predict" aria-labelledby="predictTitle" hidden>
         <article class="card">
-          <h2 id="predictTitle">Dự đoán &amp; Biểu đồ</h2>
+          <div class="heading-row prediction-heading">
+            <h2 id="predictTitle">Dự đoán &amp; Biểu đồ</h2>
+            <div class="prediction-clock"><span>Giờ hiện tại</span> <time id="predictionClock"></time></div>
+          </div>
+          <div class="prediction-settings">
+            <label class="form-group">Kernel SVM <select id="predictionKernel" disabled></select></label>
+            <dl class="prediction-timing" id="predictionTiming" hidden>
+              <div><dt>Thời gian dự đoán</dt><dd id="predictionDuration"></dd></div>
+              <div><dt>Dự đoán thành công</dt><dd id="predictionCount"></dd></div>
+              <div><dt>Hoàn tất lúc</dt><dd><time id="predictionCompleted"></time></dd></div>
+            </dl>
+          </div>
           <div class="sub-nav" aria-label="Nội dung dự đoán">
-            <button class="sub-tab-btn active" type="button" data-view="manual" aria-pressed="true">Nhập dữ liệu thủ công</button>
-            <button class="sub-tab-btn" type="button" data-view="distribution" aria-pressed="false">Phân bố nhãn Wisconsin</button>
+            <button class="sub-tab-btn active" type="button" data-view="manual" aria-pressed="true">Nhập thủ công</button>
+            <button class="sub-tab-btn" type="button" data-view="random" aria-pressed="false">Mẫu ngẫu nhiên</button>
+            <button class="sub-tab-btn" type="button" data-view="csv" aria-pressed="false">Tệp CSV</button>
+            <button class="sub-tab-btn" type="button" data-view="distribution" aria-pressed="false">Phân bố nhãn</button>
           </div>
 
           <div id="manual">
-            <p class="muted">Mô hình SVM RBF nhận 30 đặc trưng. Bạn có thể chọn một mẫu để điền nhanh.</p>
-            <p class="note" id="predictionHistoryStatus" role="status" hidden></p>
+            <p class="muted">Nhập 30 đặc trưng hoặc dùng một mẫu có sẵn.</p>
             <form id="predictForm">
               <fieldset id="formControls" disabled>
                 <div class="form-actions">
                   <button type="button" class="btn-secondary" data-sample="0">Mẫu ác tính</button>
                   <button type="button" class="btn-secondary" data-sample="1">Mẫu lành tính</button>
+                  <button type="button" class="btn-secondary" id="fillRandom">Điền mẫu ngẫu nhiên</button>
                 </div>
                 <details open><summary>Giá trị trung bình</summary><div class="form-grid" id="meanFields"></div></details>
                 <details><summary>Sai số chuẩn</summary><div class="form-grid" id="errorFields"></div></details>
@@ -82,13 +96,33 @@
                 </div>
               </fieldset>
             </form>
-            <p class="note" id="status" role="status">Đang tải danh sách đặc trưng…</p>
-            <p class="note error" id="error" role="alert" hidden></p>
             <div class="result" aria-live="polite">
               <p>Kết quả phân loại của mô hình</p>
               <h3 id="resultName">Chưa có kết quả</h3>
               <p class="muted" id="classId">Chọn mẫu hoặc hoàn tất biểu mẫu để dự đoán.</p>
+              <p id="predictionConfidence" hidden></p>
             </div>
+          </div>
+
+          <div id="random" hidden>
+            <p class="muted">Lấy các mẫu khác nhau từ bộ dữ liệu Wisconsin rồi dự đoán theo lô.</p>
+            <form id="randomForm">
+              <fieldset id="randomControls" class="batch-fields" disabled>
+                <label class="form-group">Số mẫu ngẫu nhiên <span id="randomLimit"></span><input id="randomCount" type="number" min="1" step="1" value="5" required></label>
+                <button class="btn-primary" type="submit">Lấy mẫu và dự đoán</button>
+              </fieldset>
+            </form>
+          </div>
+
+          <div id="csv" hidden>
+            <p class="muted" id="csvHelp">Tệp cần hàng tiêu đề và đủ 30 cột đặc trưng. Có thể thêm cột nhãn, ví dụ <code>target</code> (0/1) hoặc <code>diagnosis</code> (M/B).</p>
+            <form id="csvForm">
+              <fieldset id="csvControls" class="batch-fields" disabled>
+                <label class="form-group">Chọn tệp CSV <input id="csvFile" type="file" accept=".csv,text/csv,text/tab-separated-values" aria-describedby="csvHelp" required></label>
+                <button class="btn-primary" type="submit">Dự đoán từ CSV</button>
+              </fieldset>
+            </form>
+            <a id="csvTemplate" download="da2-mau.csv" hidden>Tải CSV mẫu có nhãn</a>
           </div>
 
           <div id="distribution" hidden>
@@ -96,6 +130,10 @@
             <div class="bar-row"><span>Ác tính</span><div class="bar-track" aria-hidden="true"><i style="width:37.26%"></i></div><strong>212</strong></div>
             <div class="bar-row"><span>Lành tính</span><div class="bar-track" aria-hidden="true"><i style="width:62.74%"></i></div><strong>357</strong></div>
           </div>
+          <p class="note" id="status" role="status">Đang tải mô hình…</p>
+          <p class="note error" id="error" role="alert" hidden></p>
+          <p class="note" id="predictionHistoryStatus" role="status" hidden></p>
+          <button class="btn-secondary" type="button" id="showBatch" hidden>Xem lại kết quả theo lô</button>
         </article>
       </section>
 
@@ -132,5 +170,20 @@
     </main>
 
   </div>
+  <dialog class="batch-dialog" id="batchDialog" aria-labelledby="batchTitle">
+    <div class="heading-row">
+      <h2 id="batchTitle">Kết quả dự đoán theo lô</h2>
+      <form method="dialog"><button class="btn-secondary" autofocus>Đóng</button></form>
+    </div>
+    <p id="batchSummary"></p>
+    <p class="muted" id="batchComparison" hidden></p>
+    <p class="note">Độ tin cậy là xác suất mô hình ước tính cho nhãn dự đoán.</p>
+    <div class="table-wrap batch-table" tabindex="0" role="region" aria-label="Bảng kết quả dự đoán">
+      <table>
+        <thead><tr><th scope="col" id="batchRowHeading">Mẫu</th><th scope="col">Dự đoán</th><th scope="col">Độ tin cậy</th><th scope="col" data-comparison>Nhãn thực tế</th><th scope="col" data-comparison>Đối chiếu</th></tr></thead>
+        <tbody id="batchRows"></tbody>
+      </table>
+    </div>
+  </dialog>
 </body>
 </html>

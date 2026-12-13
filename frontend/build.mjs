@@ -6,7 +6,7 @@ if (api.protocol !== "https:" || api.username || api.password) {
 }
 await mkdir("dist", { recursive: true });
 await rm("dist/auth.js", { force: true });
-for (const file of ["index.html", "style.css", "history.js", "app.js"]) {
+for (const file of ["index.html", "style.css", "history.js", "app.js", "prediction.js"]) {
   await copyFile(file, "dist/" + file);
 }
 await writeFile("dist/config.js", "const API_BASE_URL = " + JSON.stringify(api.origin) + ";\n");

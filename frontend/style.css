@@ -45,7 +45,7 @@ body {
   font: 1rem/1.55 Inter, system-ui, sans-serif;
 }
 h1, h2, h3, p, dl, dd { margin: 0; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: .55; }
 :focus-visible { outline: 2px solid var(--primary-ink); outline-offset: 3px; }
@@ -211,7 +211,45 @@ details { margin-block: .65rem; padding: .7rem; border: 1px solid var(--border-c
 summary { cursor: pointer; font-weight: 650; }
 .form-grid { margin-top: .75rem; }
 .form-group { font-size: .875rem; font-weight: 650; overflow-wrap: anywhere; }
-input { display: block; width: 100%; margin-top: .25rem; padding: .5rem; color: var(--text-color); background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 7px; }
+input, select { display: block; width: 100%; margin-top: .25rem; padding: .5rem; color: var(--text-color); background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 7px; }
+.prediction-heading { align-items: baseline; margin-bottom: .85rem; }
+.prediction-heading h2, .batch-dialog h2 { margin: 0; }
+.prediction-clock { color: var(--muted-color); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.prediction-clock time { color: var(--text-color); font-weight: 650; }
+.prediction-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .8rem 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: .85rem;
+  padding: .85rem 1rem;
+  background: var(--input-bg);
+}
+.prediction-settings > label { min-width: 9rem; }
+.prediction-timing { display: flex; flex-wrap: wrap; gap: .55rem 1.15rem; }
+.prediction-timing dt { color: var(--muted-color); font-size: .8rem; }
+.prediction-timing dd { color: var(--primary-ink); font-size: .9rem; font-weight: 700; }
+.batch-fields { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem .9rem; margin-block: .85rem; }
+.batch-fields > label { min-width: 0; max-width: 100%; }
+#csvTemplate { color: var(--primary-ink); }
+#predictionConfidence { margin-top: .4rem; color: var(--primary-ink); font-weight: 700; }
+#showBatch { margin-top: .85rem; }
+.batch-dialog {
+  width: min(47rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--border-color);
+  border-radius: 1.1rem;
+  color: var(--text-color);
+  background: var(--input-bg);
+  box-shadow: var(--shadow);
+}
+.batch-dialog::backdrop { background: #14271d80; }
+.batch-dialog .heading-row { margin-bottom: .6rem; }
+.batch-table { max-height: 48dvh; overscroll-behavior: contain; font-variant-numeric: tabular-nums; }
+.batch-table th { position: sticky; top: 0; background: var(--highlight); }
+.batch-table td, .batch-table th { padding: .5rem .65rem; }
 .result { margin-top: 1rem; background: var(--highlight); }
 .result h3 { margin-block: .25rem; font-size: 1.3rem; color: var(--primary-ink); }
 .bar-row { display: grid; grid-template-columns: 6rem minmax(30px, 1fr) 3rem; gap: .55rem; align-items: center; margin: 1rem 0; }

@@ -46,16 +46,18 @@ function loadHistory() {
   }
 }
 
-function recordPrediction(result) {
+function recordPredictions(predictions) {
   try {
-    const records = [{
-      created_at: new Date().toISOString(),
+    const created_at = new Date().toISOString();
+    const recent = predictions.slice(0, HISTORY_LIMIT).map((result) => ({
+      created_at,
       predicted_class: result.predicted_class,
       predicted_label: result.predicted_label
-    }, ...readHistory()].slice(0, HISTORY_LIMIT);
+    }));
+    const records = [...recent, ...readHistory()].slice(0, HISTORY_LIMIT);
     localStorage.setItem(HISTORY_KEY, JSON.stringify(records));
     renderHistory(records);
-    showPredictionHistoryStatus("Đã lưu lượt dự đoán trên trình duyệt.");
+    showPredictionHistoryStatus("Đã cập nhật lịch sử dự đoán trên trình duyệt.");
   } catch {
     showPredictionHistoryStatus("Đã nhận kết quả dự đoán. Không lưu được vào trình duyệt.");
   }
