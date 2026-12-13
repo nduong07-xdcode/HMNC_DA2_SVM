@@ -6,8 +6,9 @@
   <title>Breast Cancer SVM Studio</title>
   <link rel="stylesheet" href="style.css">
   <script src="config.js" defer></script>
-  <script src="history.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="history.js" defer></script>
+  <script src="statistics.js" defer></script>
   <script src="prediction.js" defer></script>
 </head>
 <body>
@@ -18,22 +19,13 @@
         <span class="brand-icon" aria-hidden="true">✳</span>
         <h1>Breast Cancer SVM Studio</h1>
       </div>
-      <button type="button" class="btn-secondary" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true">Menu</button>
-    </header>
-
-    <aside class="sidebar" id="sidebar">
-      <nav class="sidebar-menu" aria-label="Các trang DA2">
-        <button class="menu-item active" type="button" data-open="tab-intro" aria-current="page">Giới thiệu dữ liệu</button>
+      <nav class="header-menu" aria-label="Các trang DA2">
+        <button class="menu-item active" type="button" data-open="tab-intro" aria-current="page">Giới thiệu</button>
         <button class="menu-item" type="button" data-open="tab-predict">Dự đoán &amp; Biểu đồ</button>
         <button class="menu-item" type="button" data-open="tab-eval">Đánh giá mô hình</button>
-        <button class="menu-item" type="button" data-open="tab-history">Lịch sử sử dụng</button>
+        <button class="menu-item" type="button" data-open="tab-history">Lịch sử</button>
       </nav>
-      <div class="bottom-settings">
-        <div class="setting-row"><span id="themeLabel">Giao diện tối</span><button class="switch" type="button" id="toggleTheme" aria-labelledby="themeLabel" aria-pressed="false"></button></div>
-        <div class="setting-row snow-setting"><span id="snowLabel">Tuyết rơi</span><button class="switch" type="button" id="toggleSnow" aria-labelledby="snowLabel" aria-pressed="true"></button></div>
-        <button class="btn-secondary" type="button" id="resetPage">Đặt lại trang web</button>
-      </div>
-    </aside>
+    </header>
 
     <main class="main-content" id="mainContent">
       <section class="tab-content" id="tab-intro" aria-labelledby="introTitle">
@@ -135,36 +127,58 @@
           <p class="note" id="predictionHistoryStatus" role="status" hidden></p>
           <button class="btn-secondary" type="button" id="showBatch" hidden>Xem lại kết quả theo lô</button>
         </article>
+        <section class="prediction-charts" aria-labelledby="chartsTitle">
+          <h3 id="chartsTitle">Biểu đồ của lượt dự đoán gần nhất</h3>
+          <p class="muted" id="chartsSummary">Chạy một lượt dự đoán để xem biểu đồ.</p>
+          <div class="chart-grid" id="chartGrid" hidden>
+            <figure class="card class-chart">
+              <figcaption>Phân bố nhãn dự đoán</figcaption>
+              <div class="bar-row" data-class-count="0"><span>Ác tính</span><div class="bar-track" aria-hidden="true"><i></i></div><strong></strong></div>
+              <div class="bar-row" data-class-count="1"><span>Lành tính</span><div class="bar-track" aria-hidden="true"><i></i></div><strong></strong></div>
+            </figure>
+            <figure class="card confidence-chart">
+              <figcaption>Phân bố độ tin cậy</figcaption>
+              <ul class="confidence-bins" aria-label="Số mẫu theo khoảng độ tin cậy">
+                <li><strong></strong><span class="bin-track" aria-hidden="true"><i></i></span><span>Dưới 50%</span></li>
+                <li><strong></strong><span class="bin-track" aria-hidden="true"><i></i></span><span>50–&lt;70%</span></li>
+                <li><strong></strong><span class="bin-track" aria-hidden="true"><i></i></span><span>70–&lt;90%</span></li>
+                <li><strong></strong><span class="bin-track" aria-hidden="true"><i></i></span><span>90–100%</span></li>
+              </ul>
+            </figure>
+          </div>
+        </section>
       </section>
 
       <section class="tab-content" id="tab-eval" aria-labelledby="evalTitle" hidden>
         <article class="card">
           <h2 id="evalTitle">Đánh giá mô hình</h2>
-          <p class="muted">Kết quả tham chiếu của bước 2 với SVM RBF trên 114 mẫu kiểm tra. Đối chiếu với terminal sau khi huấn luyện trên máy bạn.</p>
-          <dl class="summary-grid metrics">
-            <div><dt>Accuracy</dt><dd>97,37%</dd></div>
-            <div><dt>Sensitivity</dt><dd>97,62%</dd></div>
-            <div><dt>Specificity</dt><dd>97,22%</dd></div>
-            <div><dt>ROC-AUC</dt><dd>0,9967</dd></div>
-          </dl>
-          <div class="table-wrap">
-            <table>
-              <caption>Ma trận nhầm lẫn</caption>
-              <thead><tr><th scope="col">Nhãn thực tế</th><th scope="col">Dự đoán ác tính</th><th scope="col">Dự đoán lành tính</th></tr></thead>
-              <tbody><tr><th scope="row">Ác tính</th><td class="correct">41</td><td>1</td></tr>
-              <tr><th scope="row">Lành tính</th><td>2</td><td class="correct">70</td></tr></tbody>
+          <p class="muted" id="evaluationStatus" role="status">Đang tải kết quả đánh giá…</p>
+          <div class="table-wrap data-table evaluation-table" id="evaluationTable" tabindex="0" role="region" aria-label="So sánh các kernel" hidden>
+            <table aria-label="Chỉ số đánh giá theo kernel">
+              <thead><tr><th scope="col">Kernel</th><th scope="col">Accuracy</th><th scope="col">Sensitivity</th><th scope="col">Specificity</th><th scope="col">ROC-AUC</th></tr></thead>
+              <tbody id="evaluationRows"></tbody>
             </table>
           </div>
         </article>
+        <section class="matrix-section" id="matrixSection" aria-labelledby="matrixTitle" hidden>
+          <h3 id="matrixTitle">Ma trận nhầm lẫn</h3>
+          <div class="matrix-grid" id="matrixGrid"></div>
+        </section>
       </section>
 
       <section class="tab-content" id="tab-history" aria-labelledby="historyTitle" hidden>
         <article class="card">
-          <div class="heading-row"><h2 id="historyTitle">Lịch sử sử dụng</h2><button class="btn-secondary" id="clearHistory" type="button" disabled>Xóa lịch sử</button></div>
-          <p class="muted">Lưu tối đa 100 lượt dự đoán gần nhất trên trình duyệt này.</p>
+          <div class="heading-row history-heading">
+            <div><h2 id="historyTitle">Lịch sử sử dụng</h2><p class="muted">Lưu tối đa 100 lượt dự đoán gần nhất trên trình duyệt này.</p></div>
+            <button class="btn-secondary" id="clearHistory" type="button" disabled>Xóa lịch sử</button>
+          </div>
+          <p class="history-total" id="historyTotal" hidden></p>
           <p class="note" id="historyStatus" role="status" hidden></p>
-          <p class="note" id="historyEmpty">Chưa có lượt dự đoán.</p>
-          <ol class="history-list" id="historyContainer"></ol>
+          <div class="history-empty" id="historyEmpty">
+            <p>Chưa có lượt dự đoán.</p>
+            <button class="btn-primary" type="button" data-open="tab-predict">Mở trang dự đoán <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="history-groups" id="historyContainer"></div>
         </article>
       </section>
     </main>
@@ -185,5 +199,26 @@
       </table>
     </div>
   </dialog>
+  <template id="historyGroup">
+    <div class="table-wrap data-table" tabindex="0" role="region">
+      <table>
+        <caption></caption>
+        <thead><tr><th scope="col">Giờ</th><th scope="col">Kernel</th><th scope="col">Nguồn dữ liệu</th><th scope="col">Kết quả</th><th scope="col">Độ tin cậy</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </template>
+  <template id="matrixTable">
+    <div class="table-wrap data-table matrix-card">
+      <table>
+        <caption></caption>
+        <thead><tr><th scope="col">Thực tế ↓<br>Dự đoán →</th><th scope="col">Ác tính</th><th scope="col">Lành tính</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ác tính</th><td class="correct"></td><td></td></tr>
+          <tr><th scope="row">Lành tính</th><td></td><td class="correct"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
 </body>
 </html>

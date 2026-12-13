@@ -1,12 +1,15 @@
-const sidebar = document.querySelector("#sidebar");
-const sidebarToggle = document.querySelector("#sidebarToggle");
-const themeButton = document.querySelector("#toggleTheme");
 const snowfall = document.querySelector("#snowfall");
-const snowButton = document.querySelector("#toggleSnow");
 
 const sections = document.querySelectorAll(".tab-content");
 const menuItems = document.querySelectorAll(".menu-item");
 const viewButtons = document.querySelectorAll("[data-view]");
+const percentFormat = new Intl.NumberFormat("vi-VN", {style: "percent", maximumFractionDigits: 2});
+
+function formatConfidence(probability) {
+  if (probability > .9999) return "≥ " + percentFormat.format(.9999);
+  if (probability < .0001) return "< " + percentFormat.format(.0001);
+  return percentFormat.format(probability);
+}
 
 function openSection(id) {
   for (const section of sections) section.hidden = section.id !== id;
@@ -36,17 +39,6 @@ for (const button of viewButtons) {
   });
 }
 
-sidebarToggle.addEventListener("click", () => {
-  sidebar.hidden = !sidebar.hidden;
-  sidebarToggle.setAttribute("aria-expanded", String(!sidebar.hidden));
-});
-
-themeButton.addEventListener("click", () => {
-  const dark = document.documentElement.dataset.theme !== "dark";
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-  themeButton.setAttribute("aria-pressed", String(dark));
-});
-
 const flakes = Array.from({ length: 28 }, (_, index) => {
   const flake = document.createElement("span");
   const duration = 19 + (index * 7) % 16;
@@ -60,10 +52,3 @@ const flakes = Array.from({ length: 28 }, (_, index) => {
   return flake;
 });
 snowfall.append(...flakes);
-
-snowButton.addEventListener("click", () => {
-  snowfall.hidden = !snowfall.hidden;
-  snowButton.setAttribute("aria-pressed", String(!snowfall.hidden));
-});
-
-document.querySelector("#resetPage").addEventListener("click", () => location.reload());

@@ -88,7 +88,6 @@ const batchDialog = document.querySelector("#batchDialog");
 const showBatch = document.querySelector("#showBatch");
 const clock = document.querySelector("#predictionClock");
 const clockFormat = new Intl.DateTimeFormat("vi-VN", {dateStyle: "short", timeStyle: "medium"});
-const percentFormat = new Intl.NumberFormat("vi-VN", {style: "percent", maximumFractionDigits: 2});
 const timeFormat = new Intl.NumberFormat("vi-VN", {maximumFractionDigits: 3});
 
 function setTime(element, date) {
@@ -170,12 +169,6 @@ function formatDuration(milliseconds) {
     : timeFormat.format(milliseconds) + " ms";
 }
 
-function formatConfidence(probability) {
-  if (probability > .9999) return "≥ " + percentFormat.format(.9999);
-  if (probability < .0001) return "< " + percentFormat.format(.0001);
-  return percentFormat.format(probability);
-}
-
 function showTiming(milliseconds, count) {
   document.querySelector("#predictionDuration").textContent = formatDuration(milliseconds);
   document.querySelector("#predictionCount").textContent = count + " mẫu";
@@ -218,6 +211,7 @@ async function start() {
   const response = await fetch(API_BASE_URL + "/metadata");
   if (!response.ok) throw new Error();
   const metadata = await response.json();
+  renderEvaluation(metadata);
   const names = metadata.feature_names;
   for (const name of names) addField(name);
   for (const [kernel, config] of Object.entries(metadata.kernels)) {
@@ -260,24 +254,28 @@ async function start() {
     const result = await requestPrediction("/predict", "Đang dự đoán…", () => ({features}));
     if (!result) return;
     resultName.textContent = result.predicted_label;
-    classId.textContent = `Mã lớp ${result.predicted_class} · ${metadata.kernels[result.kernel].label}`;
+    const kernelLabel = metadata.kernels[result.kernel].label;
+    classId.textContent = `Mã lớp ${result.predicted_class} · ${kernelLabel}`;
     confidence.textContent = "Độ tin cậy: " + formatConfidence(result.confidence);
     confidence.hidden = false;
     showTiming(result.duration_ms, 1);
-    recordPredictions([result]);
+    renderPredictionCharts([result], kernelLabel);
+    recordPredictions([result], kernelLabel, "manual");
   });
 
-  async function runBatch(path, getPayload, fromCsv) {
+  async function runBatch(path, getPayload, source) {
     const result = await requestPrediction(path, "Đang dự đoán theo lô…", getPayload);
     if (!result) return;
     showTiming(result.duration_ms, result.results.length);
-    recordPredictions(result.results);
-    showBatchResults(result, metadata.kernels[result.kernel].label, fromCsv);
+    const kernelLabel = metadata.kernels[result.kernel].label;
+    renderPredictionCharts(result.results, kernelLabel);
+    recordPredictions(result.results, kernelLabel, source);
+    showBatchResults(result, kernelLabel, source === "csv");
   }
 
   randomForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    await runBatch("/predict/random", () => ({count: randomCount.valueAsNumber}), false);
+    await runBatch("/predict/random", () => ({count: randomCount.valueAsNumber}), "random");
   });
 
   csvForm.addEventListener("submit", async (event) => {
@@ -288,7 +286,7 @@ async function start() {
       showError("Tệp CSV vượt quá giới hạn 1 MB.");
       return;
     }
-    await runBatch("/predict/csv", async () => ({csv: await file.text()}), true);
+    await runBatch("/predict/csv", async () => ({csv: await file.text()}), "csv");
   });
 
   statusMessage.hidden = true;
@@ -296,6 +294,7 @@ async function start() {
 }
 
 start().catch(() => {
+  showEvaluationUnavailable();
   statusMessage.hidden = true;
   showError("Không tải được cấu hình mô hình. Hãy kiểm tra kết nối API rồi tải lại trang.");
 });

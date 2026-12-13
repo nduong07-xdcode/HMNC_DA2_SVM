@@ -22,7 +22,7 @@ Các tệp SQL trong `supabase/` thuộc phiên bản lưu lịch sử theo tài
 - Chọn RBF, Linear hoặc Polynomial. RBF là lựa chọn mặc định. Độ tin cậy hiển thị xác suất đã hiệu chuẩn sigmoid của lớp do SVM dự đoán. Thời gian dự đoán đo quá trình phân loại và tính xác suất trên API.
 - Có thể điền ngẫu nhiên một mẫu vào biểu mẫu hoặc chạy theo lô từ 1 đến 569 mẫu khác nhau lấy trong bộ Wisconsin.
 - CSV UTF-8 hỗ trợ tối đa 1.000 dòng dữ liệu và 1 MB. Dùng đủ 30 cột đặc trưng trong tệp mẫu trên giao diện. Có thể thêm một cột nhãn `target`, `label`, `class`, `diagnosis` hoặc `nhãn`. Giá trị nhận `0`/M/Ác tính và `1`/B/Lành tính. Ô nhãn trống được xem như chưa có nhãn.
-- Chạy `python train.py` trong `backend/` để tạo lại các mô hình và metadata. Các chỉ số cố định ở trang Đánh giá thuộc kernel RBF.
+- Chạy `python train.py` trong `backend/` để tạo lại ba mô hình và kết quả đánh giá. Trang Đánh giá đọc metadata để hiển thị các chỉ số và ma trận nhầm lẫn trên cùng tập kiểm tra.
 
 ## Chạy cục bộ
 

@@ -2,10 +2,15 @@ const HISTORY_KEY = "da2.predictionHistory";
 const HISTORY_LIMIT = 100;
 
 const historyList = document.querySelector("#historyContainer");
+const historyGroup = document.querySelector("#historyGroup");
+const historyTotal = document.querySelector("#historyTotal");
 const historyEmpty = document.querySelector("#historyEmpty");
 const historyStatus = document.querySelector("#historyStatus");
 const predictionHistoryStatus = document.querySelector("#predictionHistoryStatus");
 const clearHistory = document.querySelector("#clearHistory");
+const historyDate = new Intl.DateTimeFormat("vi-VN", {dateStyle: "full"});
+const historyTime = new Intl.DateTimeFormat("vi-VN", {timeStyle: "medium"});
+const historySources = {manual: "Biểu mẫu", random: "Ngẫu nhiên", csv: "CSV"};
 
 function setHistoryStatus(element, message) {
   element.textContent = message;
@@ -23,15 +28,41 @@ function readHistory() {
 }
 
 function renderHistory(records) {
-  const items = records.map((record) => {
-    const item = document.createElement("li");
-    const date = new Date(record.created_at).toLocaleString("vi-VN");
-    item.textContent = date + " · " + record.predicted_label + " · Mã lớp " + record.predicted_class;
-    return item;
-  });
-  historyList.replaceChildren(...items);
-  historyEmpty.hidden = items.length > 0;
-  clearHistory.disabled = items.length === 0;
+  const groups = new Map();
+  for (const record of records) {
+    const date = new Date(record.created_at);
+    const validDate = Number.isFinite(date.getTime());
+    const day = validDate ? historyDate.format(date) : "Ngày không xác định";
+    if (!groups.has(day)) groups.set(day, []);
+    groups.get(day).push([record, validDate ? historyTime.format(date) : "—"]);
+  }
+
+  const tables = document.createDocumentFragment();
+  for (const [day, entries] of groups) {
+    const group = historyGroup.content.cloneNode(true);
+    group.querySelector("caption").textContent = day + " · " + entries.length + " lượt";
+    group.querySelector(".table-wrap").setAttribute("aria-label", "Dự đoán ngày " + day);
+    const body = group.querySelector("tbody");
+    for (const [record, time] of entries) {
+      const row = body.insertRow();
+      row.insertCell().textContent = time;
+      row.insertCell().textContent = record.kernel || "—";
+      row.insertCell().textContent = historySources[record.source] || "—";
+      const label = document.createElement("span");
+      label.className = "history-label";
+      label.dataset.predictedClass = record.predicted_class;
+      label.textContent = record.predicted_label;
+      row.insertCell().append(label);
+      row.insertCell().textContent = Number.isFinite(record.confidence)
+        ? formatConfidence(record.confidence) : "—";
+    }
+    tables.append(group);
+  }
+  historyList.replaceChildren(tables);
+  historyTotal.textContent = records.length + " lượt đã lưu";
+  historyTotal.hidden = records.length === 0;
+  historyEmpty.hidden = records.length > 0;
+  clearHistory.disabled = records.length === 0;
   setHistoryStatus(historyStatus, "");
 }
 
@@ -40,17 +71,21 @@ function loadHistory() {
     renderHistory(readHistory());
   } catch {
     historyList.replaceChildren();
+    historyTotal.hidden = true;
     historyEmpty.hidden = true;
     clearHistory.disabled = true;
     setHistoryStatus(historyStatus, "Không đọc được lịch sử trên trình duyệt này.");
   }
 }
 
-function recordPredictions(predictions) {
+function recordPredictions(predictions, kernel, source) {
   try {
     const created_at = new Date().toISOString();
     const recent = predictions.slice(0, HISTORY_LIMIT).map((result) => ({
       created_at,
+      kernel,
+      source,
+      confidence: result.confidence,
       predicted_class: result.predicted_class,
       predicted_label: result.predicted_label
     }));
