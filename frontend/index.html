@@ -172,8 +172,40 @@
             <div><h2 id="historyTitle">Lịch sử sử dụng</h2><p class="muted">Lưu tối đa 100 lượt dự đoán gần nhất trên trình duyệt này.</p></div>
             <button class="btn-secondary" id="clearHistory" type="button" disabled>Xóa lịch sử</button>
           </div>
-          <p class="history-total" id="historyTotal" hidden></p>
+          <form class="history-filters" id="historyFilters" aria-label="Lọc lịch sử" hidden>
+            <label class="form-group">Ngày <input type="date" name="date"></label>
+            <label class="form-group">Kernel
+              <select name="kernel">
+                <option value="">Tất cả</option><option>RBF</option><option>Linear</option><option>Polynomial</option>
+                <option value="unknown">Chưa ghi nhận</option>
+              </select>
+            </label>
+            <label class="form-group">Nguồn dữ liệu
+              <select name="source">
+                <option value="">Tất cả</option><option value="manual">Biểu mẫu</option><option value="random">Ngẫu nhiên</option>
+                <option value="csv">CSV</option><option value="unknown">Chưa ghi nhận</option>
+              </select>
+            </label>
+            <label class="form-group">Nhãn dự đoán
+              <select name="predictedClass">
+                <option value="">Tất cả</option><option value="0">Ác tính</option><option value="1">Lành tính</option>
+              </select>
+            </label>
+            <button class="btn-secondary" type="reset">Bỏ bộ lọc</button>
+          </form>
+          <div class="heading-row history-toolbar" id="historyToolbar" hidden>
+            <div>
+              <p class="history-total" id="historyTotal"></p>
+              <label class="history-check-all"><input type="checkbox" id="historyCheckAll"> Chọn các dòng đang hiển thị</label>
+            </div>
+            <div class="history-actions">
+              <span class="muted" id="historySelected" role="status"></span>
+              <button class="btn-secondary" id="historyUncheck" type="button" disabled>Bỏ chọn</button>
+              <button class="btn-primary" id="downloadHistoryCsv" type="button" disabled>Tải CSV đã chọn</button>
+            </div>
+          </div>
           <p class="note" id="historyStatus" role="status" hidden></p>
+          <p class="note" id="historyNoMatch" role="status" hidden>Không có lượt dự đoán phù hợp với bộ lọc.</p>
           <div class="history-empty" id="historyEmpty">
             <p>Chưa có lượt dự đoán.</p>
             <button class="btn-primary" type="button" data-open="tab-predict">Mở trang dự đoán <span aria-hidden="true">→</span></button>
@@ -187,7 +219,10 @@
   <dialog class="batch-dialog" id="batchDialog" aria-labelledby="batchTitle">
     <div class="heading-row">
       <h2 id="batchTitle">Kết quả dự đoán theo lô</h2>
-      <form method="dialog"><button class="btn-secondary" autofocus>Đóng</button></form>
+      <div class="batch-dialog-actions">
+        <button class="btn-primary" type="button" id="downloadBatchCsv">Tải kết quả CSV</button>
+        <form method="dialog"><button class="btn-secondary" autofocus>Đóng</button></form>
+      </div>
     </div>
     <p id="batchSummary"></p>
     <p class="muted" id="batchComparison" hidden></p>
@@ -203,7 +238,7 @@
     <div class="table-wrap data-table" tabindex="0" role="region">
       <table>
         <caption></caption>
-        <thead><tr><th scope="col">Giờ</th><th scope="col">Kernel</th><th scope="col">Nguồn dữ liệu</th><th scope="col">Kết quả</th><th scope="col">Độ tin cậy</th></tr></thead>
+        <thead><tr><th scope="col">Chọn</th><th scope="col">Giờ</th><th scope="col">Kernel</th><th scope="col">Nguồn dữ liệu</th><th scope="col">Kết quả</th><th scope="col">Độ tin cậy</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>

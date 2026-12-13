@@ -11,6 +11,23 @@ function formatConfidence(probability) {
   return percentFormat.format(probability);
 }
 
+function csvConfidence(probability) {
+  return Number.isFinite(probability) ? probability * 100 : "";
+}
+
+function downloadCsv(filename, headers, rows) {
+  const quote = (value) => '"' + String(value ?? "").replaceAll('"', '""') + '"';
+  const csv = [headers, ...rows].map((row) => row.map(quote).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob(["\ufeff", csv, "\r\n"], {type: "text/csv;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function openSection(id) {
   for (const section of sections) section.hidden = section.id !== id;
   for (const item of menuItems) {

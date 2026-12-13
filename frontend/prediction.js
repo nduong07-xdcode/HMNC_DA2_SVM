@@ -202,6 +202,14 @@ function showBatchResults(batch, kernelLabel, fromCsv) {
     return row;
   });
   document.querySelector("#batchRows").replaceChildren(...rows);
+  document.querySelector("#downloadBatchCsv").onclick = () => downloadCsv(
+    fromCsv ? "da2-ket-qua-csv.csv" : "da2-ket-qua-ngau-nhien.csv",
+    [fromCsv ? "Dòng CSV" : "Mẫu", "Kernel", "Nhãn dự đoán", "Độ tin cậy (%)", "Nhãn thực tế"],
+    results.map((result, index) => [
+      result.source_row ?? index + 1, kernelLabel, result.predicted_label,
+      csvConfidence(result.confidence), result.actual_label,
+    ]),
+  );
   showBatch.hidden = false;
   batchDialog.showModal();
   document.querySelector(".batch-table").scrollTop = 0;
