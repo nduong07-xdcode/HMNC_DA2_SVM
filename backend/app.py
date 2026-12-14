@@ -81,6 +81,21 @@ def health():
     }
 
 
+@app.get("/")
+def overview():
+    return {
+        **health(),
+        "message": "Backend DA2 SVM đang hoạt động.",
+        "models": list(models),
+        "default_kernel": metadata["default_kernel"],
+        "feature_count": len(feature_names),
+        "endpoints": {
+            "GET": ["/health", "/metadata", "/sample", "/docs"],
+            "POST": ["/predict", "/predict/random", "/predict/csv"],
+        },
+    }
+
+
 @app.get("/metadata")
 def get_metadata():
     return {

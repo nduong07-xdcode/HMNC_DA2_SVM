@@ -13,7 +13,7 @@ DA2 gồm API FastAPI trong `backend/` và ứng dụng web tĩnh trong `fronten
 | Static Site | `API_BASE_URL` | Origin HTTPS của Web Service DA2 |
 | Web Service | `FRONTEND_URL` | Origin HTTPS của Static Site DA2 |
 
-Mở `/health` của Web Service để kiểm tra mô hình đã nạp. Mở Static Site, dự đoán với lần lượt hai mẫu, rồi tải lại trang để kiểm tra lịch sử.
+Mở link gốc `/` của Web Service để xem trạng thái API, các model đã nạp, kernel mặc định và danh sách endpoint. Render vẫn kiểm tra trạng thái qua `/health`. Mở Static Site, dự đoán với lần lượt hai mẫu, rồi tải lại trang để kiểm tra lịch sử.
 
 Các tệp SQL trong `supabase/` thuộc phiên bản lưu lịch sử theo tài khoản. DA2 hiện đọc và ghi lịch sử trong trình duyệt. Các lượt đã lưu trên Supabase vẫn nằm trong bảng cũ và không được chuyển sang trình duyệt.
 
