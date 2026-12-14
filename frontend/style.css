@@ -176,6 +176,48 @@ input, select { display: block; width: 100%; margin-top: .25rem; padding: .5rem;
 #csvTemplate { color: var(--primary-ink); }
 #predictionConfidence { margin-top: .4rem; color: var(--primary-ink); font-weight: 700; }
 #showBatch { margin-top: .85rem; }
+.welcome-dialog {
+  width: min(37.5rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 1.5rem;
+  color: var(--text-color);
+  background: #fff;
+  box-shadow: 0 1.5rem 4rem #14271d40;
+}
+.welcome-dialog[open] { animation: welcome-in .35s cubic-bezier(.2, .8, .2, 1) both; }
+.welcome-dialog::backdrop { background: #14271d8f; backdrop-filter: blur(8px); }
+body:has(.welcome-dialog[open]) { overflow: hidden; }
+@keyframes welcome-in {
+  from { opacity: 0; transform: translateY(1rem) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.welcome-close {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--muted-color);
+  background: var(--input-bg);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.welcome-close:hover { color: var(--primary-ink); background: var(--highlight); }
+.welcome-content { padding: clamp(1.5rem, 5vw, 2.6rem); text-align: center; }
+.welcome-logo { width: 4.25rem; height: 4.25rem; margin: 0 auto 1rem; border-radius: 50%; font-size: 2rem; box-shadow: var(--shadow); }
+.welcome-kicker { margin-bottom: .55rem; color: var(--primary-ink); font-size: .82rem; font-weight: 750; }
+.welcome-content h2 { margin-bottom: .85rem; font-size: clamp(1.7rem, 5vw, 2.65rem); }
+.welcome-content h2 span { display: block; color: var(--primary-ink); }
+.welcome-notice { margin-top: 1rem; padding: .7rem .9rem; border: 1px solid var(--border-color); border-radius: .75rem; color: var(--primary-ink); background: var(--highlight); font-size: .9rem; }
+.welcome-footer { padding: 1rem clamp(1.5rem, 5vw, 2.6rem); border-top: 1px solid var(--border-color); background: var(--input-bg); }
+.welcome-footer button { width: 100%; }
 .batch-dialog {
   width: min(47rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
@@ -299,5 +341,5 @@ td.correct { background: var(--highlight); font-weight: 700; }
 }
 @media (prefers-reduced-motion: reduce) {
   .snowfall { display: none; }
-  .tab-content { animation: none; }
+  .tab-content, .welcome-dialog[open] { animation: none; }
 }

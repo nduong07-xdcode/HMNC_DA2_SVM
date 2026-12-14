@@ -69,3 +69,10 @@ const flakes = Array.from({ length: 28 }, (_, index) => {
   return flake;
 });
 snowfall.append(...flakes);
+
+const welcomeDialog = document.querySelector("#welcomeDialog");
+welcomeDialog.addEventListener("click", (event) => {
+  if (event.target === welcomeDialog) welcomeDialog.close();
+});
+welcomeDialog.addEventListener("close", () => openSection("tab-intro"));
+welcomeDialog.showModal();
