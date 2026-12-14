@@ -211,11 +211,12 @@ body:has(.welcome-dialog[open]) { overflow: hidden; }
 }
 .welcome-close:hover { color: var(--primary-ink); background: var(--highlight); }
 .welcome-content { padding: clamp(1.5rem, 5vw, 2.6rem); text-align: center; }
-.welcome-logo { width: 4.25rem; height: 4.25rem; margin: 0 auto 1rem; border-radius: 50%; font-size: 2rem; box-shadow: var(--shadow); }
+.welcome-logo { display: block; width: 4.25rem; height: 4.25rem; margin: 0 auto 1rem; border-radius: 50%; object-fit: contain; box-shadow: var(--shadow); }
 .welcome-kicker { margin-bottom: .55rem; color: var(--primary-ink); font-size: .82rem; font-weight: 750; }
 .welcome-content h2 { margin-bottom: .85rem; font-size: clamp(1.7rem, 5vw, 2.65rem); }
 .welcome-content h2 span { display: block; color: var(--primary-ink); }
 .welcome-notice { margin-top: 1rem; padding: .7rem .9rem; border: 1px solid var(--border-color); border-radius: .75rem; color: var(--primary-ink); background: var(--highlight); font-size: .9rem; }
+.welcome-notice a { color: inherit; overflow-wrap: anywhere; }
 .welcome-footer { padding: 1rem clamp(1.5rem, 5vw, 2.6rem); border-top: 1px solid var(--border-color); background: var(--input-bg); }
 .welcome-footer button { width: 100%; }
 .batch-dialog {
