@@ -26,9 +26,10 @@
         <button class="menu-item" type="button" data-open="tab-eval">Đánh giá mô hình</button>
         <button class="menu-item" type="button" data-open="tab-history">Lịch sử</button>
       </nav>
-      <details class="project-menu">
-        <summary>Menu</summary>
-        <div class="project-menu-panel">
+      <div class="project-menu">
+        <button class="menu-toggle" type="button" aria-label="Mở menu" aria-haspopup="dialog" aria-controls="project-drawer"></button>
+        <dialog id="project-drawer" class="project-menu-panel" aria-label="Menu dự án">
+          <button class="menu-close" type="button" aria-label="Đóng menu" autofocus>×</button>
           <strong>DA2 · SVM Studio</strong>
           <p>Dự đoán phân loại khối u bằng mô hình SVM.</p>
           <p class="project-account">Tài khoản · Khách</p>
@@ -38,8 +39,8 @@
           <button type="button" data-open="tab-eval">Đánh giá mô hình</button>
           <button type="button" data-open="tab-history">Lịch sử dự đoán</button>
           <a class="end-guest" href="login/index.html" data-end-guest>Thoát chế độ khách</a>
-        </div>
-      </details>
+        </dialog>
+      </div>
     </header>
 
     <main class="main-content" id="mainContent">
