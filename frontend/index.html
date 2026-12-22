@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Breast Cancer SVM Studio</title>
+  <script src="login/access.js"></script>
   <link rel="stylesheet" href="style.css">
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
@@ -25,6 +26,20 @@
         <button class="menu-item" type="button" data-open="tab-eval">Đánh giá mô hình</button>
         <button class="menu-item" type="button" data-open="tab-history">Lịch sử</button>
       </nav>
+      <details class="project-menu">
+        <summary>Menu</summary>
+        <div class="project-menu-panel">
+          <strong>DA2 · SVM Studio</strong>
+          <p>Dự đoán phân loại khối u bằng mô hình SVM.</p>
+          <p class="project-account">Tài khoản · Khách</p>
+          <a href="#" data-model-api>API mô hình</a>
+          <button type="button" data-open="tab-intro">Giới thiệu</button>
+          <button type="button" data-open="tab-predict">Dự đoán và biểu đồ</button>
+          <button type="button" data-open="tab-eval">Đánh giá mô hình</button>
+          <button type="button" data-open="tab-history">Lịch sử dự đoán</button>
+          <a class="end-guest" href="login/index.html" data-end-guest>Thoát chế độ khách</a>
+        </div>
+      </details>
     </header>
 
     <main class="main-content" id="mainContent">
