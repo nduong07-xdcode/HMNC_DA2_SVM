@@ -353,8 +353,12 @@ td.correct { background: var(--highlight); font-weight: 700; }
   --project-accent: var(--primary-ink);
 }
 
-.project-menu { position: relative; flex: none; justify-self: end; font-size: .875rem; }
+.project-menu { margin: 0; padding: 0; border: none; background: transparent; position: relative; flex: none; justify-self: end; font-size: .875rem; }
 .project-menu summary {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  list-style: none;
   cursor: pointer;
   white-space: nowrap;
   color: var(--project-accent);
@@ -363,8 +367,24 @@ td.correct { background: var(--highlight); font-weight: 700; }
   border-radius: .6rem;
   font-weight: 700;
 }
+.project-menu summary::-webkit-details-marker { display: none; }
+.project-menu summary::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -5px, 0 5px;
+}
+.project-menu[open] summary::before {
+  height: 14px;
+  box-shadow: none;
+  background: linear-gradient(45deg, transparent 44%, currentColor 45% 55%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, currentColor 45% 55%, transparent 56%);
+}
 .project-menu-panel {
   position: absolute;
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
   z-index: 10;
   inset-inline-end: 0;
   top: calc(100% + .45rem);
@@ -406,5 +426,6 @@ td.correct { background: var(--highlight); font-weight: 700; }
 }
 
 @media (max-width: 900px) {
-  .header-brand-bar .project-menu { margin-inline-start: auto; }
+  .header-menu { order: 1; }
+  .home-brand-logo { flex: 1; min-width: 0; }
 }
