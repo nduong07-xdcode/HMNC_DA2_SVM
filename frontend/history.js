@@ -124,17 +124,18 @@ function setHistoryRecords(records) {
   renderHistory();
 }
 
-function loadHistory() {
+async function loadHistory() {
   try {
-    setHistoryRecords(readHistory());
+    const store = await window.accountHistory;
+    setHistoryRecords(store ? (await store.list()).map(row => row.payload) : readHistory());
   } catch {
     setHistoryRecords([]);
     historyEmpty.hidden = true;
-    setHistoryStatus(historyStatus, "Không đọc được lịch sử trên trình duyệt này.");
+    setHistoryStatus(historyStatus, "Không đọc được lịch sử.");
   }
 }
 
-function recordPredictions(predictions, kernel, source) {
+async function recordPredictions(predictions, kernel, source) {
   try {
     const created_at = new Date().toISOString();
     const recent = predictions.slice(0, HISTORY_LIMIT).map((result) => ({
@@ -145,24 +146,32 @@ function recordPredictions(predictions, kernel, source) {
       predicted_class: result.predicted_class,
       predicted_label: result.predicted_label
     }));
+    const store = await window.accountHistory;
+    if (store) {
+      await store.append(recent.reverse());
+      await loadHistory();
+      showPredictionHistoryStatus("Đã lưu dự đoán vào tài khoản.");
+      return;
+    }
     const records = [...recent, ...readHistory()].slice(0, HISTORY_LIMIT);
     localStorage.setItem(HISTORY_KEY, JSON.stringify(records));
     setHistoryRecords(records);
     showPredictionHistoryStatus("Đã cập nhật lịch sử dự đoán trên trình duyệt.");
   } catch {
-    showPredictionHistoryStatus("Đã nhận kết quả dự đoán. Không lưu được vào trình duyệt.");
+    showPredictionHistoryStatus("Đã nhận kết quả dự đoán. Không lưu được lịch sử.");
   }
 }
 
-clearHistory.addEventListener("click", () => {
-  if (!window.confirm("Xóa toàn bộ lịch sử dự đoán trên trình duyệt này?")) return;
-
+clearHistory.addEventListener("click", async () => {
+  if (!window.confirm("Xóa toàn bộ lịch sử dự đoán DA2?")) return;
   try {
-    localStorage.removeItem(HISTORY_KEY);
+    const store = await window.accountHistory;
+    if (store) await store.clear();
+    else localStorage.removeItem(HISTORY_KEY);
     setHistoryRecords([]);
     showPredictionHistoryStatus("");
   } catch {
-    setHistoryStatus(historyStatus, "Không xóa được lịch sử trên trình duyệt này.");
+    setHistoryStatus(historyStatus, "Không xóa được lịch sử.");
   }
 });
 
